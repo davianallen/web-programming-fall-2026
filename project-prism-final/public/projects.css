@@ -1,0 +1,130 @@
+/* Marketplace Layout */
+
+.project-workspace {
+    max-width: 1080px;
+    margin: 25px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.project-toolbar, .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+/* Project Cards */
+
+.project-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #a9acc2;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.35);
+    overflow-wrap: anywhere;
+}
+
+.dark-theme .project-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: #69697c;
+}
+
+.project-card .project-description {
+    white-space: pre-wrap;
+}
+
+.project-category, .project-budget {
+    font-weight: bold;
+}
+
+/* Shared Marketplace Buttons */
+
+.project-workspace .project-button {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #682ac4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.project-workspace .project-button:hover {
+    background-color: #502098;
+    color: white;
+}
+
+.project-workspace .delete-button {
+    background-color: #a52e40;
+}
+
+.project-workspace .delete-button:hover {
+    background-color: #812131;
+}
+
+.project-workspace button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Project Form */
+
+.project-form-section {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.project-form-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-form-section .form-group input,
+.project-form-section .form-group select,
+.project-form-section .form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #999999;
+    border-radius: 6px;
+}
+
+.dark-theme .project-form-section .form-group input,
+.dark-theme .project-form-section .form-group select,
+.dark-theme .project-form-section .form-group textarea {
+    background-color: #252535;
+    color: white;
+    border-color: #666666;
+}
+
+.project-form-section textarea {
+    resize: vertical;
+}
+
+/* Status Messages */
+
+#project-message {
+    font-weight: bold;
+    min-height: 1em;
+}
+
+#project-message.error-message {
+    color: #a52e40;
+}
+
+.dark-theme #project-message.error-message {
+    color: #ff9baa;
+}

@@ -1,37 +1,121 @@
-
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
+
 <head>
-    <meta charset = "UTF-8">
-    <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
-    <title> Register | Project Prism </title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title> Project Prism | Register </title>
+
+    <link rel="stylesheet" href="/about_us.css">
+
+    <script src="/theme.js" defer></script>
+    <link rel="stylesheet" href="/prism.css">
 </head>
-<body>
 
-    <h1> Project Prism </h1>
-    <h2> Create an Account </h2>
+<body class="page-register">
 
-    <form action = "/register" method = "POST">
+    <!-- Website Header -->
+    <header>
 
-        <label for = "username"> Username </label><br>
-        <input type = "text" id = "username" name = "username" required>
-        <br><br>
+        <h1> Project Prism </h1>
 
-        <label for = "email"> Email </label><br>
-        <input type = "email" id = "email" name = "email" required>
-        <br><br>
+        <button id="theme-toggle">
+            Switch to Dark Mode
+        </button>
 
-        <label for = "password"> Password </label><br>
-        <input type = "password" id = "password" name = "password" required>
-        <br><br>
+        <!-- Main Navigation -->
+        <nav>
+            <a href="/"> Home </a>
+            <a href="/about_us.html"> About Us </a>
+            <a href="/login.html"> Login </a>
+            <a href="/register.html" aria-current="page"> Register </a>
+        </nav>
 
-        <button type = "submit"> Register </button>
+    </header>
 
-    </form>
+    <!-- Main Website Content -->
+    <main>
 
-    <p> Already have an account?
-        <a href="login.html"> Login here </a>
-    </p>
+        <!-- Registration Section -->
+        <section class="auth-section">
+
+            <h2> Create an Account </h2>
+
+            <p>
+                Join the Project Prism community and discover
+                new creative projects and opportunities.
+            </p>
+
+            <!-- Registration Form -->
+            <form action="/register" method="POST">
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username"> Username </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+
+                    <label for="email"> Email </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password"> Password </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- Registration Button -->
+                <button type="submit"> Register </button>
+
+            </form>
+
+            <!-- Login Link -->
+            <p>
+                Already have an account?
+
+                <a href="/login.html"> Login here </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Website Footer -->
+    <footer>
+
+        <p> Project Prism </p>
+
+        <p> Connecting creativity with opportunity. </p>
+
+    </footer>
 
 </body>
+
 </html>

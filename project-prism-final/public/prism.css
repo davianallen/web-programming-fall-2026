@@ -1,0 +1,260 @@
+/* Project Prism - shared visual system */
+:root {
+    --prism-bg: #f5f6fb;
+    --prism-surface: #ffffff;
+    --prism-ink: #172033;
+    --prism-muted: #536078;
+    --prism-line: #dce1ed;
+    --prism-accent: #5b35bd;
+    --prism-accent-hover: #452397;
+    --prism-link: #5633b5;
+    --prism-soft: #efebfc;
+    --prism-danger: #a32643;
+    --prism-shadow: 0 12px 36px rgba(32, 35, 75, .08);
+    color-scheme: light;
+}
+
+:root.dark-theme {
+    --prism-bg: #101321;
+    --prism-surface: #191e30;
+    --prism-ink: #f2f4ff;
+    --prism-muted: #b6c0d6;
+    --prism-line: #343e57;
+    --prism-accent: #b7a5ff;
+    --prism-accent-hover: #d1c6ff;
+    --prism-link: #c2b3ff;
+    --prism-soft: #292343;
+    --prism-danger: #ff9aab;
+    --prism-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+    color-scheme: dark;
+}
+
+/* Shared typography and page layout */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--prism-bg);
+    color: var(--prism-ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3, p { font-family: inherit; margin: 0 0 14px; color: inherit; }
+h1, h2, h3 { line-height: 1.18; letter-spacing: -.025em; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); }
+h3 { font-size: 1.15rem; }
+p { color: var(--prism-muted); }
+a:link, a:visited { color: var(--prism-link); }
+a:hover, a:active { color: var(--prism-accent-hover); }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid #48bfe3; outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; margin: 0; border: 0; border-radius: 16px; }
+
+/* Navigation */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 18px max(24px, calc((100% - 1160px) / 2));
+    background: var(--prism-surface);
+    border-bottom: 1px solid var(--prism-line);
+}
+header h1 { margin: 0 auto 0 0; color: var(--prism-ink); white-space: nowrap; }
+header h1::before, .page-about > h1::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    vertical-align: -.05em;
+    background: linear-gradient(145deg, #9d79ff, #5a42c8 50%, #48bfe3);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+#theme-toggle {
+    padding: 8px 12px;
+    border: 1px solid var(--prism-line);
+    border-radius: 9px;
+    background: var(--prism-bg);
+    color: var(--prism-ink);
+    font-size: .85rem;
+    cursor: pointer;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+}
+header nav { flex-basis: 100%; }
+nav a:link, nav a:visited {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: .92rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--prism-muted);
+}
+nav a:hover, nav a[aria-current="page"] { background: var(--prism-soft); color: var(--prism-link); }
+nav a[href="/logout"] { color: var(--prism-danger); }
+
+/* Page containers */
+main, main.project-workspace {
+    flex: 1;
+    width: min(1160px, calc(100% - 48px));
+    max-width: none;
+    margin: 36px auto 56px;
+    padding: 0;
+}
+main > section { margin: 0 0 24px; }
+footer {
+    padding: 24px max(24px, calc((100% - 1160px) / 2));
+    border-top: 1px solid var(--prism-line);
+    background: var(--prism-surface);
+}
+footer p { margin: 0; font-size: .9rem; }
+footer p:first-child { color: var(--prism-ink); font-weight: 700; }
+
+/* Homepage hero and service cards */
+.prism-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 385px;
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 30px;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 22px;
+    background: linear-gradient(125deg, #171a35, #32205f 72%, #1d4265);
+    color: #fff;
+}
+.prism-hero h2 { max-width: 680px; font-size: clamp(2.25rem, 5vw, 4.3rem); letter-spacing: -.055em; }
+.prism-hero p { color: #e2e4f3; max-width: 560px; }
+.prism-eyebrow { color: var(--prism-link); font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; }
+.prism-hero .prism-eyebrow { color: #a9e8f7; }
+.prism-hero-art { width: 100%; min-height: 220px; display: grid; place-items: center; }
+.prism-hero-art svg { width: 100%; max-width: 310px; filter: drop-shadow(0 24px 30px #070b2855); }
+.prism-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.prism-button, .prism-button:link, .prism-button:visited,
+.project-workspace .project-button, .auth-section button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #5b35bd;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 650;
+    cursor: pointer;
+}
+.prism-button:hover, .project-workspace .project-button:hover, .auth-section button[type="submit"]:hover { background: #452397; color: #fff; }
+.prism-hero .prism-button { background: #fff; color: #33205f; }
+.prism-hero .prism-button:hover { background: #e8e2ff; }
+.prism-hero .prism-secondary { color: #fff; background: transparent; border-color: #ffffff75; }
+.prism-hero .prism-secondary:hover { background: #ffffff19; color: #fff; }
+.prism-section-heading { margin-top: 38px; }
+.prism-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.prism-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.prism-tile { padding: 26px; background: var(--prism-surface); border: 1px solid var(--prism-line); border-radius: 15px; box-shadow: var(--prism-shadow); }
+.prism-tile p:last-child { margin-bottom: 0; }
+.prism-number { display: inline-block; background: var(--prism-soft); color: var(--prism-link); padding: 5px 11px; border-radius: 8px; font-size: .82rem; font-weight: 700; margin-bottom: 14px; }
+
+/* Preserve the founder story and existing About page content */
+.page-about > h1, .page-about > #theme-toggle, .page-about > nav,
+.page-about > h2, .page-about > h3, .page-about > p, .page-about > .about-container {
+    width: min(1000px, calc(100% - 48px));
+    margin-left: auto;
+    margin-right: auto;
+}
+.page-about > h1 { margin-top: 28px; }
+.page-about > #theme-toggle { width: auto; margin-bottom: 14px; }
+.page-about > nav { padding: 12px; background: var(--prism-surface); border: 1px solid var(--prism-line); border-radius: 12px; margin-bottom: 28px; }
+.page-about > h2 { margin-top: 24px; }
+.page-about > a { align-self: center; }
+.about-container { display: flex; align-items: center; gap: 28px; padding: 28px; margin: 0 0 28px; background: var(--prism-surface); border: 1px solid var(--prism-line); border-radius: 16px; }
+.about-container img { width: min(250px, 100%); object-fit: cover; }
+.about-text { flex: 1; }
+
+/* Authentication and project forms */
+.auth-section, .project-form-section {
+    width: 100%;
+    max-width: 720px;
+    margin: 20px auto;
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid var(--prism-line);
+    border-radius: 18px;
+    background: var(--prism-surface);
+    box-shadow: var(--prism-shadow);
+}
+.auth-section { max-width: 510px; }
+.auth-section form, .project-form-section form { display: grid; gap: 18px; margin: 24px 0 16px; }
+.form-group { display: grid; gap: 6px; }
+.form-group label { font-size: .9rem; font-weight: 650; }
+body .form-group input, body .form-group select, body .form-group textarea,
+.dark-theme body .form-group input, .dark-theme body .form-group select, .dark-theme body .form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--prism-line);
+    border-radius: 9px;
+    background: var(--prism-bg);
+    color: var(--prism-ink);
+    font: inherit;
+}
+.form-group textarea { resize: vertical; }
+
+/* Dashboard and marketplace */
+.project-workspace > section:not(.project-form-section) {
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--prism-line);
+    border-radius: 18px;
+    background: var(--prism-surface);
+    box-shadow: var(--prism-shadow);
+}
+.project-workspace > section:first-child:not(.project-form-section) {
+    background: linear-gradient(120deg, var(--prism-soft), var(--prism-surface));
+}
+.project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)); gap: 18px; }
+.project-card, .dark-theme .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border: 1px solid var(--prism-line);
+    border-radius: 14px;
+    background: var(--prism-surface);
+    overflow-wrap: anywhere;
+}
+.project-card p { font-size: .93rem; margin-bottom: 8px; }
+.project-card h3 { font-size: 1.3rem; margin: 8px 0 12px; }
+.project-card .project-category { align-self: flex-start; background: var(--prism-soft); color: var(--prism-link); font-size: .78rem; font-weight: 700; border-radius: 7px; padding: 5px 9px; }
+.project-card .project-description { white-space: pre-wrap; }
+.project-card .project-budget { color: var(--prism-ink); font-size: 1.12rem; }
+.project-toolbar, .project-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.project-card .project-actions { margin-top: auto; padding-top: 16px; }
+.project-workspace .delete-button { background: transparent; color: var(--prism-danger); border-color: var(--prism-danger); }
+.project-workspace .delete-button:hover { background: #a32643; color: #fff; }
+.project-workspace button:disabled { opacity: .55; cursor: not-allowed; }
+#project-message { font-weight: 650; }
+#project-message.error-message, .dark-theme #project-message.error-message { color: var(--prism-danger); }
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+    header { padding: 16px; gap: 12px; }
+    header nav { gap: 2px; }
+    nav a:link, nav a:visited { font-size: .84rem; padding: 7px 9px; }
+    main, main.project-workspace { width: calc(100% - 28px); margin: 22px auto 36px; }
+    .prism-hero { grid-template-columns: 1fr; min-height: 0; }
+    .prism-hero-art { min-height: 0; }
+    .prism-hero-art svg { max-width: 180px; }
+    .prism-grid, .prism-grid.three { grid-template-columns: 1fr; }
+    .about-container { flex-direction: column; align-items: flex-start; }
+    .page-about > h1, .page-about > nav, .page-about > h2, .page-about > h3, .page-about > p, .page-about > .about-container { width: calc(100% - 28px); }
+}

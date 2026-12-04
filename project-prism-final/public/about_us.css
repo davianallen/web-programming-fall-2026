@@ -1,0 +1,189 @@
+/*
+Project Prism Color Palette
+
+Primary Purple: #6930C3
+Primary Blue:   #5465FF
+Secondary Blue: #5390D9
+Accent Cyan:    #48BFE3
+Highlight Mint: #72EFDD
+
+Light Background:       #EDF2FB
+Secondary Background:   #D7E3FC
+
+Dark Text:  #18202A
+White:      #FFFFFF
+*/
+
+/* Light Theme CSS Variables */
+:root {
+    --background-color: #EDF2FB;
+    --secondary-background: #D7E3FC;
+    --text-color: #18202A;
+
+    --primary-purple: #6930C3;
+    --primary-blue: #5465FF;
+    --secondary-blue: #5390D9;
+    --accent-cyan: #48BFE3;
+    --highlight-mint: #72EFDD;
+}
+
+/* Dark Theme CSS Variables */
+:root.dark-theme{
+    --background-color: #121827;
+    --secondary-background: #202B40;
+    --text-color: #f1f4ff;
+
+    --primary-purple: #b9a6ff;
+    --primary-blue: #93AAFF;
+    --secondary-blue: #8CC9FF;
+    --accent-cyan: #75D7F0;
+    --highlight-mint: #72EFDD;
+}
+
+/* Styles entire webpage */
+body{
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+/* Main title */
+h1{
+    color: var(--primary-purple);
+    font-family: Arial, sans-serif;
+    font-size: 50px;
+    margin: 20px;
+}
+
+/* Section heading */
+h2{
+    color: var(--primary-blue);
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Social Media heading */
+h3 {
+    color: var(--secondary-blue);
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* Paragraph Styling */
+p{
+    color: var(--text-color);
+    font-family: Verdana, sans-serif;
+    font-size: 16px;
+    margin: 20px;
+}
+
+/* Image Styling */
+img{
+    margin: 20px;
+    border: 5px solid var(--secondary-background);
+    border-radius: 5px;
+}
+
+/* Link Styling */
+a:link {color: var(--primary-blue);}
+a:visited {color: var(--primary-purple);}
+a:hover {color: var(--accent-cyan);}
+a:active {color: var(--highlight-mint);}
+
+/* Navigation layout using Flexbox */
+nav{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background-color: var(--secondary-background);
+    padding: 15px;
+}
+
+/* Removes underline from navigation links */
+nav a{
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Flexbox layout for About Me section */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 20px;
+}
+
+/* Controls the text of About Me section */
+.about-text{
+    flex: 1;
+}
+
+/* Authentication Section */
+.auth-section {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+/* Authentication Form */
+.auth-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Form Labels */
+.form-group label {
+    font-weight: bold;
+}
+
+/* Form Input Fields */
+.form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+}
+
+/* Form Submit Button */
+.auth-section button[type="submit"] {
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #682ac4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Submit Button Hover Effect */
+.auth-section button[type="submit"]:hover {
+    background-color: #502098;
+}
+
+/* Dark Mode Input Fields */
+.dark-theme .form-group input {
+    background-color: #252535;
+    color: white;
+    border-color: #666666;
+}
+
+/* Responsive Authentication Layout */
+@media (max-width: 600px) {
+
+    .auth-section {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+}

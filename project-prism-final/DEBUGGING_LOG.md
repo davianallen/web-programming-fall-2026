@@ -1,133 +1,110 @@
-# Project Prism - Engineering and Debugging Log
+# Project Prism — Engineering and Debugging Log
 
 ## Purpose
 
-Document development challenges, investigations, resolutions,
-technical decisions, and lessons learned throughout Project Prism.
+Document actual development challenges, investigations, resolutions, technical decisions and lessons learned. These records support future technical interview preparation as well as project maintenance.
 
-## Issue Summary
+## Issue summary
 
-| ID | Issue | Cycle | Status |
+| ID | Issue | Identified | Status |
 |---|---|---|---|
-| PP-001 | Fragmented development environment | 0 | Resolved |
-| PP-002 | Vulnerable transitive dependency | 0 | Remediated |
-| PP-003 | Session expiration mismatch | 0 | Open |
-| PP-004 | Disconnected frontend and backend | 0 | Open |
+| PP-001 | Fragmented development environment | Cycle 0 | Resolved |
+| PP-002 | Vulnerable transitive dependency | Cycle 0 | Remediated and regression tested |
+| PP-003 | Session expiration mismatch | Cycle 0 | Resolved for local MVP |
+| PP-004 | Disconnected frontend and backend | Cycle 0 | Resolved |
+| PP-005 | Trailing whitespace warning | Cycle 0 | Log corrected; staged check to verify |
+| PP-006 | Syntax error during backend refactoring | Cycle 1 | Resolved and regression tested |
 
----
+## PP-001 — Fragmented development environment
 
-## PP-001 - Fragmented Development Environment
+**Date:** December 1, 2026. **Cycle:** 0.
 
-Date: December 1, 2026
-Cycle: 0
-Status: Resolved
+**Problem:** Earlier coursework existed in multiple directories, with source code, dependencies and configuration stored separately.
 
-### Problem
+**Investigation:** Located the local folders, checked Git synchronization and commit history, compared authentication servers using `cmp`, and verified dependencies and environment configuration.
 
-Previous coursework existed across multiple local directories,
-with source code, dependencies, and configuration stored separately.
+**Resolution:** Created `project-prism-final`, reused existing authentication code and the lockfile, and preserved prior coursework. Private configuration and node_modules were excluded from Git.
 
-### Investigation
+**Verification:** Initial foundation committed and pushed as `0a42a17`; the local and remote branches were synchronized at that checkpoint.
 
-- Located existing project directories.
-- Verified GitHub synchronization and commit history.
-- Compared authentication servers using cmp.
-- Verified installed dependencies and environment configuration.
+**Lesson:** Audit existing implementations before rebuilding. Keep a reproducible directory structure and protect credentials.
 
-### Resolution
+## PP-002 — Vulnerable transitive dependency
 
-Created a dedicated project-prism-final directory.
-Reused existing authentication code and installed dependencies
-using the existing package-lock.json.
+**Date:** December 1, 2026. **Cycle:** 0.
 
-Preserved previous assignments and excluded private configuration
-from Git.
+**Problem:** `npm ci` reported a high-severity vulnerability in body-parser 2.3.0 (advisory GHSA-27r3-jxmh-p828), a transitive dependency of Express.
 
-### Lessons Learned
+**Investigation:** Ran `npm audit`, previewed the fix with `npm audit fix --dry-run`, and inspected the dependency lockfile for compatibility.
 
-Audit existing implementations before rebuilding.
-Maintain an organized project structure and protect credentials.
+**Resolution:** Ran `npm audit fix` to update body-parser to 2.4.0 without forcing major dependency changes.
 
----
+**Verification:** The audit reported zero vulnerabilities at that time, primary dependencies remained unchanged, JavaScript syntax validation passed, the server started, MySQL connected and subsequent authentication regression tests were reported successful.
 
-## PP-002 - Vulnerable Transitive Dependency
+**Lesson:** Understand dependency trees, preview updates, and test for regressions. A clean audit is not proof of complete application security.
 
-Date: December 1, 2026
-Cycle: 0
-Status: Remediated
+## PP-003 — Session expiration mismatch
 
-### Problem
+**Identified:** December 1, 2026. **Resolution:** Combined Cycles 1–4.
 
-npm ci reported one high-severity vulnerability.
+**Problem:** The existing session cookie expired after one hour, while the assignment called for authentication lasting until browser closure or logout.
 
-### Root Cause
+**Investigation:** Reviewed the express-session cookie configuration and found a one-hour `maxAge`.
 
-Express depended on body-parser version 2.3.0,
-which was affected by a denial-of-service vulnerability.
+**Resolution:** Removed the explicit expiration, retained HTTP-only and SameSite settings, and saved both the account ID and username in the server-side session.
 
-Advisory: GHSA-27r3-jxmh-p828
+**Verification:** The developer reported completing the consolidated authentication and browser-session tests. Browser session restoration can preserve cookies, and the local in-memory store does not survive a server restart.
 
-### Investigation
+**Lesson:** Distinguish browser session cookies from persistent preferences and server-side authorization. Validate behavior against requirements rather than assuming a default is suitable.
 
-- Ran npm audit.
-- Ran npm audit fix --dry-run.
-- Inspected the dependency lockfile.
-- Verified the proposed version was compatible with Express.
+## PP-004 — Disconnected frontend and backend
 
-### Resolution
+**Identified:** December 1, 2026. **Resolution:** Cycles 1–4.
 
-Ran npm audit fix to update body-parser from 2.3.0 to 2.4.0.
+**Problem:** The existing HTML/CSS/JavaScript pages were separate from the Express application. The initial import also omitted `about_us.css` and `theme.js`.
 
-### Verification
+**Investigation:** Used `find` and Git status to inspect imported files; compared browser output with the intended structure.
 
-- npm audit reported zero vulnerabilities.
-- Primary dependencies remained unchanged.
-- JavaScript syntax validation passed.
-- Express server started successfully.
-- MySQL connection succeeded.
+**Resolution:** Copied missing assets, introduced the root page route and common navigation, integrated the login and registration forms, and placed protected pages outside the static public directory. A small session API connects the personalized frontend to the backend.
 
-### Lessons Learned
+**Verification:** The developer confirmed the public pages, theme persistence, authentication and private-page access worked, followed by successful CRUD and visual testing.
 
-Investigate security warnings before applying updates.
-Understand transitive dependencies and version compatibility.
-Perform regression testing following dependency changes.
+**Lesson:** Verify file imports explicitly. Separate publicly served assets from private resources; enforce access on the server.
 
----
+## PP-005 — Trailing whitespace warning
 
-## PP-003 - Session Expiration Mismatch
+**Date:** December 1, 2026. **Cycle:** 0.
 
-Date Identified: December 1, 2026
-Cycle Identified: 0
-Planned Resolution: Cycle 3
-Status: Open
+**Problem:** `git diff --cached --check` reported `DEBUGGING_LOG.md:133: new blank line at EOF` after the initial log was created. The warning did not prevent the commit or affect application behavior.
 
-### Problem
+**Resolution:** The replacement log ends with a single newline. Run `git diff --cached --check` before the final commit to verify the staged version and identify any unrelated inherited whitespace.
 
-The existing session cookie expires after one hour.
-The final assignment requires browser-session authentication.
+**Lesson:** Use automated quality checks and address formatting warnings before committing when possible. Distinguish nonfunctional warnings from application-breaking errors.
 
-### Planned Resolution
+## PP-006 — Syntax error during backend refactoring
 
-Adjust the session cookie configuration and verify
-browser-session persistence and logout behavior.
+**Date:** December 2, 2026. **Cycle:** 1.
 
----
+**Problem:** The server failed to start after the original profile endpoint was refactored into a protected dashboard route.
 
-## PP-004 - Disconnected Frontend and Backend
+**Symptoms:** `node --check auth-server.js` reported `SyntaxError: Unexpected token '}'` at line 264. Repeated startup attempts failed.
 
-Date Identified: December 1, 2026
-Cycle Identified: 0
-Planned Resolution: Cycle 1
-Status: Open
+**Investigation:** Reviewed the supplied source and surrounding route boundaries. The original profile route's body and final `});` remained after the replacement route and session API. A Terminal Command+D split-pane shortcut occurred around this time, but it did not cause the code error.
 
-### Problem
+**Root cause:** Incomplete replacement of the original route left obsolete logic outside its callback scope and an unmatched closing brace.
 
-Existing website pages are separate from the Express application.
+**Resolution:** Removed the obsolete block in its entirety, preserving the new middleware, dashboard, marketplace, session API and logout routes. The corrected lower section was supplied for replacement to reduce ambiguity.
 
-### Planned Resolution
+**Verification:** The developer reported successful server reconnection and completion of protected-page and authentication tests. Later consolidated CRUD and visual tests were also reported successful.
 
-Integrate reusable HTML, CSS, JavaScript, and images into
-the final application's public directory.
+**Lesson:** A parser's reported line is a clue, not always the root cause. Inspect scope and matching delimiters, remove obsolete code fully, run syntax checks before startup, then repeat functional tests.
 
-Establish unified navigation and protected application routes.
+## Engineering decisions and interview preparation
 
+- Reuse earlier coursework and existing dependencies instead of rebuilding unnecessarily.
+- Use a foreign key and account ID to associate projects with their owners. Enforce ownership in SQL, not only in the interface.
+- Use parameterized SQL, validated inputs, password hashing, and separate HTML/API authentication middleware.
+- Preserve the tested backend while applying a shared CSS design system in Cycle 5.
+- Distribute complete replacement files for larger refactors to reduce partial-copy errors; maintain backups before applying changes.
+
+Strong interview examples are PP-002 (dependency investigation), PP-006 (syntax and scope debugging), and PP-004 (full-stack integration). Explain the actions you personally performed, the assistance used, how you verified results, and what you learned. Do not represent suggested or unperformed work as independent experience.
