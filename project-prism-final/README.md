@@ -1,11 +1,7 @@
 # Project Prism — MVP V1.0
-
-**DSCI 4370 — Web Programming | Georgia State University | Fall 2026**
-
 Project Prism is a database-backed creative project marketplace designed to connect clients with photographers and videographers. Members can post creative requests for graduations, weddings, events, brand shoots and other media projects, and explore requests posted by other members. This classroom MVP is also a foundation for a future portfolio project.
 
 ## Features
-
 - Eight public and protected website pages.
 - Account registration and login with bcrypt password hashing.
 - Express sessions, a personalized dashboard and logout.
@@ -14,11 +10,9 @@ Project Prism is a database-backed creative project marketplace designed to conn
 - Responsive shared CSS and persistent light/dark theme preferences.
 
 ## Technology stack
-
 HTML5, CSS3, vanilla JavaScript (Fetch API), Node.js, Express, MySQL, mysql2/promise, bcryptjs, express-session and dotenv. Git and GitHub track development. No frontend framework or external design dependency is required.
 
 ## Run locally
-
 These instructions assume Node.js/npm and a running MySQL server are installed. The course development environment used Node.js 24 and MySQL on port 3306. Run commands from `project-prism-final/`.
 
 ```bash
@@ -29,7 +23,6 @@ cp .env.example .env  # Only if .env does not already exist
 Set `DB_PASSWORD` to the local `prism_app` database user's password and `SESSION_SECRET` to a strong random value in `.env`. For example, generate a secret locally with `openssl rand -hex 32`. Never commit or share the populated `.env` file.
 
 ### Database setup
-
 The final application reuses the `project_prism` database and the `accounts` table from earlier course assignments. On the existing course installation, run `database/projects.sql` once as a MySQL administrator if the projects table has not yet been created. It creates the marketplace table and grants the application the required project permissions.
 
 On a fresh local database, first create the prerequisites as a MySQL administrator (choose your own password; do not store it in the repository):
@@ -63,7 +56,6 @@ node auth-server.js
 Open http://localhost:3001/ in a browser. Register a development account and log in. The server listens locally on 127.0.0.1:3001.
 
 ## Application pages
-
 | Page | Route | Access |
 |---|---|---|
 | Home | `/` | Public |
@@ -76,7 +68,6 @@ Open http://localhost:3001/ in a browser. Register a development account and log
 | Edit Project | `/projects/:id/edit` | Project owner |
 
 ## API and database design
-
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/session` | Retrieve authenticated username and user ID |
@@ -92,7 +83,6 @@ The `projects.user_id` foreign key references `accounts.id`. Each account may ow
 The backend uses parameterized queries, validates project input, checks ownership for edits/deletions, and serves private HTML only through protected routes. Unauthenticated API requests return HTTP 401. Non-owner edits/deletions are rejected. The browser uses `textContent` for dynamically rendered user data, and `localStorage` stores only the theme preference.
 
 ## Project structure
-
 ```text
 project-prism-final/
     auth-server.js
@@ -124,7 +114,6 @@ project-prism-final/
 ```
 
 ## Verification
-
 The developer reported successful local installation, database setup, CRUD tests, access-control tests, and verification of the visual update. Repeat the following when preparing a release or demonstration:
 
 - Register, log in, verify the displayed username, and log out.
@@ -135,7 +124,6 @@ The developer reported successful local installation, database setup, CRUD tests
 - Verify theme persistence and responsive layout.
 
 ## Scope and limitations
-
 This is a local classroom MVP, not a production marketplace. It does not implement creator portfolios, payments, booking, messaging or image uploads. It uses Express's in-memory session store, so sessions end when the server restarts. The session cookie has no explicit expiration; browser session restoration may preserve it after reopening the browser. Local development uses HTTP. Before public deployment, add HTTPS, durable session storage, stronger abuse protection, a full security/privacy review, and a production database configuration. No public hosting or legal/business launch is claimed.
 
 See `DEBUGGING_LOG.md` for engineering issues, resolutions and lessons learned.
